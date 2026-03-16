@@ -14,20 +14,20 @@ function my_theme_scripts()
     // Google Fonts
     wp_enqueue_style('google-fonts-tinos', 'https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap', array(), null);
 
-    // reset.css (依存関係を空 array() に修正)
+    // reset.css
     wp_enqueue_style(
         'reset',
         get_template_directory_uri() . '/css/reset.css',
-        array(), // ← ここを 'reset' にしていたのが原因です
+        array(),
         filemtime(get_theme_file_path('/css/reset.css')),
         'all'
     );
 
-    // CSS (main-style は reset の後に読み込むよう設定)
+    // CSS
     wp_enqueue_style(
         'main-style',
         get_template_directory_uri() . '/css/style.css',
-        array('reset'), // resetを読み込んだ後にこれを読み込む
+        array('reset'),
         filemtime(get_theme_file_path('/css/style.css'))
     );
 

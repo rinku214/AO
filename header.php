@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="js">
+<html lang="ja">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex" />
+
+    <meta name="description" content="高級なサウナ施設のサイトです。予約フォームやお店の説明が乗っていいます。日頃疲れている方やリフレッシュさせたい方などにおすすめの本格的なサウナ施設です。">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
@@ -32,7 +33,7 @@
                 </div>
             </nav>
 
-            <button id="js-drawer-icon" class="header-open drawer-icon">
+            <button aria-label="ドロワーを開く" id="js-drawer-icon" class="header-open drawer-icon">
                 <span class="drawer-icon-bar"></span>
                 <span class="drawer-icon-bar"></span>
                 <span class="drawer-icon-bar"></span>

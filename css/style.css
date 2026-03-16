@@ -291,6 +291,87 @@
   background: rgba(26, 43, 60, 0.1) !important;
 }
 
+.numInputWrapper {
+  display: none !important;
+}
+
+.fade-in {
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transition: opacity 0.7s ease-out, -webkit-transform 0.7s ease-out;
+  transition: opacity 0.7s ease-out, -webkit-transform 0.7s ease-out;
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out, -webkit-transform 0.7s ease-out;
+}
+@media screen and (min-width: 1157px) {
+  .fade-in {
+    -webkit-transition: opacity 1s ease-out, -webkit-transform 1s ease-out;
+    transition: opacity 1s ease-out, -webkit-transform 1s ease-out;
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    transition: opacity 1s ease-out, transform 1s ease-out, -webkit-transform 1s ease-out;
+  }
+}
+.fade-in.is-visible {
+  opacity: 1;
+  visibility: visible;
+  -webkit-transform: translate(0, 0) !important;
+          transform: translate(0, 0) !important;
+}
+.fade-in.is-visible:nth-child(1) {
+  -webkit-transition-delay: 0.05s;
+          transition-delay: 0.05s;
+}
+.fade-in.is-visible:nth-child(2) {
+  -webkit-transition-delay: 0.15s;
+          transition-delay: 0.15s;
+}
+.fade-in.is-visible:nth-child(3) {
+  -webkit-transition-delay: 0.2s;
+          transition-delay: 0.2s;
+}
+.fade-in.is-visible:nth-child(4) {
+  -webkit-transition-delay: 0.3s;
+          transition-delay: 0.3s;
+}
+.fade-in.is-visible:nth-child(5) {
+  -webkit-transition-delay: 0.4s;
+          transition-delay: 0.4s;
+}
+@media screen and (min-width: 1157px) {
+  .fade-in.is-visible:nth-child(1) {
+    -webkit-transition-delay: 0.1s;
+            transition-delay: 0.1s;
+  }
+  .fade-in.is-visible:nth-child(2) {
+    -webkit-transition-delay: 0.25s;
+            transition-delay: 0.25s;
+  }
+  .fade-in.is-visible:nth-child(3) {
+    -webkit-transition-delay: 0.4s;
+            transition-delay: 0.4s;
+  }
+  .fade-in.is-visible:nth-child(4) {
+    -webkit-transition-delay: 0.55s;
+            transition-delay: 0.55s;
+  }
+  .fade-in.is-visible:nth-child(5) {
+    -webkit-transition-delay: 0.7s;
+            transition-delay: 0.7s;
+  }
+}
+.fade-in-up {
+  -webkit-transform: translateY(25px);
+          transform: translateY(25px);
+}
+.fade-in-left {
+  -webkit-transform: translateX(-25px);
+          transform: translateX(-25px);
+}
+.fade-in-right {
+  -webkit-transform: translateX(25px);
+          transform: translateX(25px);
+}
+
 .inner {
   padding-right: 24px;
   padding-left: 24px;
@@ -332,12 +413,23 @@ body body.is-modal-open {
 }
 
 .top-arrow {
+  opacity: 0;
+  position: absolute;
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+.top-arrow:hover {
+  -webkit-transform: scale(0.85);
+          transform: scale(0.85);
+  font-size: 25px;
+}
+.top-arrow.is-active {
   position: fixed;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  width: 55.991px;
-  height: 55.991px;
+  width: 60px;
+  height: 60px;
   padding-right: 0.012px;
   -webkit-box-pack: center;
       -ms-flex-pack: center;
@@ -351,18 +443,9 @@ body body.is-modal-open {
           box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   bottom: 32px;
   right: 31px;
-  -webkit-transition: all 0.3s ease;
-  transition: all 0.3s ease;
-  display: none;
-}
-.top-arrow:hover {
-  -webkit-transform: scale(1.3);
-          transform: scale(1.3);
-}
-.top-arrow.is-active {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
+  font-size: 30px;
+  z-index: 98;
+  opacity: 1;
 }
 
 .header {
@@ -379,7 +462,10 @@ body body.is-modal-open {
   }
 }
 .header.is-active {
-  background: #1a2b3c;
+  background-color: #1a2b3c;
+  border-bottom: 1px solid #2f2f2f;
+  -webkit-box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 .header-inner {
   height: 32px;
@@ -413,7 +499,9 @@ body body.is-modal-open {
 @media screen and (min-width: 1157px) {
   .header-nav {
     display: block;
-    width: 531px;
+    min-width: 531px;
+    max-width: 650px;
+    width: 100%;
   }
 }
 .header-nav-texts {
@@ -432,6 +520,10 @@ body body.is-modal-open {
   font-weight: 400;
   line-height: 20px;
   letter-spacing: 0.7px;
+  width: 100%;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: end;
 }
 @media screen and (min-width: 1157px) {
   .header-nav-texts {
@@ -445,8 +537,13 @@ body body.is-modal-open {
             align-items: center;
   }
 }
+.header-nav-link {
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
 .header-nav-link:hover {
   opacity: 0.8;
+  color: #e0c097;
 }
 .header-nav-button {
   color: #1a2b3c;
@@ -475,6 +572,8 @@ body body.is-modal-open {
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
+    margin-right: 0;
+    margin-left: 0;
   }
 }
 .drawer-icon {
@@ -527,7 +626,7 @@ body body.is-modal-open {
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 50;
+  z-index: 99;
   padding-top: 67px;
   padding-left: 40px;
   padding-right: 40px;
@@ -557,14 +656,20 @@ body body.is-modal-open {
 .drawer-content-link {
   display: block;
   color: #fff;
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+.drawer-content-link:hover {
+  opacity: 0.8;
+  color: #e0c097;
 }
 
 .fv {
   position: relative;
   padding-top: 300px;
   text-align: center;
-  height: 852.477px;
   scroll-margin-top: 100px;
+  height: 102vh;
 }
 @media screen and (min-width: 1157px) {
   .fv {
@@ -578,7 +683,7 @@ body body.is-modal-open {
   top: 0;
   right: 0;
   width: 100%;
-  height: 852.477px;
+  height: 102vh;
   background: url(../img/fv-pc.svg) no-repeat center/cover;
   z-index: -1;
   -ms-flex-negative: 0;
@@ -598,8 +703,24 @@ body body.is-modal-open {
   position: absolute;
   bottom: 48px;
   right: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
+  -webkit-transform: translateX(-50%) scaleY(0);
+          transform: translateX(-50%) scaleY(0);
+  -webkit-transform-origin: top;
+          transform-origin: top;
+  -webkit-animation: lineExtend 2s ease-out forwards;
+          animation: lineExtend 2s ease-out forwards;
+}
+@-webkit-keyframes lineExtend {
+  to {
+    -webkit-transform: translateX(-50%) scaleY(1);
+            transform: translateX(-50%) scaleY(1);
+  }
+}
+@keyframes lineExtend {
+  to {
+    -webkit-transform: translateX(-50%) scaleY(1);
+            transform: translateX(-50%) scaleY(1);
+  }
 }
 .fv__title--main {
   color: #e0c097;
@@ -613,23 +734,6 @@ body body.is-modal-open {
     font-size: 96px;
     line-height: 96px;
     letter-spacing: 4.8px;
-  }
-}
-.fv__title--sub {
-  margin-top: 16px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 400;
-  letter-spacing: 6px;
-  line-height: 28px;
-}
-@media screen and (min-width: 1157px) {
-  .fv__title--sub {
-    margin-top: 15.5px;
-    font-size: 24px;
-    line-height: 32px;
-    letter-spacing: 7.2px;
   }
 }
 .fv__catchphrase {
@@ -1000,9 +1104,15 @@ body body.is-modal-open {
 }
 .service__card--number {
   color: #e0c097;
+  border: 1px solid #e0c097;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  padding: 5px 15px;
   font-size: 20px;
   font-weight: 400;
   line-height: 28px;
+  margin-inline: auto;
 }
 @media screen and (min-width: 1157px) {
   .service__card--number {
@@ -1174,6 +1284,13 @@ body body.is-modal-open {
   width: 100%;
   margin-left: auto;
   margin-right: auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
 }
 .plan__card--best {
   border-radius: 6px;
@@ -1237,6 +1354,9 @@ body body.is-modal-open {
       -ms-flex-direction: column;
           flex-direction: column;
   gap: 12px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
 }
 .plan__card--list {
   display: -webkit-box;
@@ -1291,6 +1411,7 @@ body body.is-modal-open {
   padding-bottom: 8.5px;
   margin-left: auto;
   margin-right: auto;
+  margin-top: auto;
   display: block;
   -webkit-transition: opacity 0.3s ease;
   transition: opacity 0.3s ease;

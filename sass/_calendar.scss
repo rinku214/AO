@@ -14,28 +14,20 @@ $breakpoints: (
   }
 }
 
-// ==========================================
-// 変数（サイトに合わせて自由に変更してください）
-// ==========================================
-$color-bg-gray: #ececf0; // 入力欄などの背景
+$color-bg-gray: #ececf0; 
 $color-white: #ffffff;
 
-// ==========================================
-// モーダル全体の設定
-// ==========================================
 .reservation-modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 9999;
   background-color: rgba(0, 0, 0, 0.7);
-  align-items: center; // 縦方向中央（中身が短い時用）
+  align-items: center; 
   justify-content: center;
-
-  // 【追加】スマホなどで中身が長くなった時に外枠自体をスクロール可能にする
-  padding: 20px; // 画面端との余白
+  padding: 20px; 
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch; // iOSでのスクロールを滑らかに
+  -webkit-overflow-scrolling: touch;
 
   &.is-open {
     display: flex;
@@ -50,18 +42,17 @@ $color-white: #ffffff;
     0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -4px rgba(0, 0, 0, 0.1);
   padding: 24px;
-  width: 100%; // 【修正】基本は100%にする
+  width: 100%;
   max-width: 510px;
-  margin: auto; // 【追加】上下中央配置を維持
+  margin: auto;
   position: relative;
   font-family: sans-serif;
 
-  // 【追加】スマホで高さが足りない場合にコンテンツ内をスクロールさせる
-  max-height: calc(100vh - 40px); // 画面高からpadding分を引く
+  max-height: calc(100vh - 40px);
   overflow-y: auto;
 
   @include mq("sp") {
-    padding: 20px 16px; // スマホでは左右余白を少し詰める
+    padding: 20px 16px; 
   }
 
   @include mq("tb") {
@@ -74,7 +65,7 @@ $color-white: #ffffff;
 }
 
 .reservation-modal {
-  display: none; // 最初は非表示
+  display: none; 
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -82,13 +73,11 @@ $color-white: #ffffff;
   align-items: center;
   justify-content: center;
 
-  // JSでこのクラスがついた時だけ表示する
   &.is-open {
     display: flex;
   }
 }
 
-// ヘッダー（タイトルと×ボタン）
 .reservation-header {
   text-align: center;
   margin-bottom: 25px;
@@ -112,9 +101,6 @@ $color-white: #ffffff;
   }
 }
 
-// ==========================================
-// 切り替えボタン（タブ）
-// ==========================================
 .reservation-tabs {
   border-radius: 14px;
   background: #ececf0;
@@ -148,9 +134,6 @@ $color-white: #ffffff;
   }
 }
 
-// ==========================================
-// 表示エリアの制御
-// ==========================================
 .reservation-view {
   display: block;
 
@@ -159,7 +142,6 @@ $color-white: #ffffff;
   }
 }
 
-// 営業時間・テキスト部分
 .reservation-info {
   text-align: center;
   font-size: 14px;
@@ -174,7 +156,6 @@ $color-white: #ffffff;
   }
 }
 
-// カレンダー下の選択日表示
 .reservation-selected-display {
   text-align: center;
   margin-top: 16px;
@@ -183,11 +164,7 @@ $color-white: #ffffff;
   line-height: 24px;
 }
 
-// ==========================================
-// 予約フォーム入力欄
-// ==========================================
 .form-control {
-  // すでにある設定にこれを確認
   display: block;
   width: 100%;
 }
@@ -215,7 +192,6 @@ $color-white: #ffffff;
     }
   }
 
-  // カレンダー選択日の反映ボックス
   &__date-box {
     background: $color-bg-gray;
     padding: 12px;
@@ -268,7 +244,6 @@ $color-white: #ffffff;
   }
 }
 
-// 送信ボタン
 .form-submit {
   width: fit-content;
   margin-left: auto;
@@ -306,9 +281,6 @@ $color-white: #ffffff;
   padding: 3px 5px;
 }
 
-// ==========================================
-// Flatpickr（カレンダー）の見た目調整
-// ==========================================
 .flatpickr-calendar {
   box-shadow: none !important;
   border-radius: 8px;
@@ -328,4 +300,8 @@ $color-white: #ffffff;
   border: none;
   border-radius: 0;
   background: rgba(26, 43, 60, 0.1) !important;
+}
+
+.numInputWrapper {
+  display: none !important;
 }

@@ -125,8 +125,28 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // 0.4秒後にフォームへ
-        setTimeout(() => switchView("form"), 400);
+        setTimeout(() => switchView("form"), 300);
       },
     });
   }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    },
+    {
+      threshold: 0.1, // 10%見えたら実行
+      rootMargin: "0px 0px -50px 0px", // 画面の底から50px手前で発動（少し余裕を持たせる）
+    },
+  );
+
+  // .fade-in クラスがついた要素をすべて監視
+  const targetElements = document.querySelectorAll(".fade-in");
+  targetElements.forEach((el) => observer.observe(el));
 });
