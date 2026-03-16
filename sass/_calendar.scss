@@ -1,0 +1,331 @@
+@use "color";
+@use "breakpoints";
+@use "sass:map";
+
+$breakpoints: (
+  sp: "screen and (max-width: 767px)",
+  tb: "screen and (min-width: 768px) and (max-width: 1156px)",
+  pc: "screen and (min-width: 1157px)",
+);
+
+@mixin mq($breakpoint: pc) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+// ==========================================
+// 変数（サイトに合わせて自由に変更してください）
+// ==========================================
+$color-bg-gray: #ececf0; // 入力欄などの背景
+$color-white: #ffffff;
+
+// ==========================================
+// モーダル全体の設定
+// ==========================================
+.reservation-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.7);
+  align-items: center; // 縦方向中央（中身が短い時用）
+  justify-content: center;
+
+  // 【追加】スマホなどで中身が長くなった時に外枠自体をスクロール可能にする
+  padding: 20px; // 画面端との余白
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; // iOSでのスクロールを滑らかに
+
+  &.is-open {
+    display: flex;
+  }
+}
+
+.reservation-modal-content {
+  border-radius: 10px;
+  border: 0.528px solid rgba(0, 0, 0, 0.1);
+  background: #fff;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  width: 100%; // 【修正】基本は100%にする
+  max-width: 510px;
+  margin: auto; // 【追加】上下中央配置を維持
+  position: relative;
+  font-family: sans-serif;
+
+  // 【追加】スマホで高さが足りない場合にコンテンツ内をスクロールさせる
+  max-height: calc(100vh - 40px); // 画面高からpadding分を引く
+  overflow-y: auto;
+
+  @include mq("sp") {
+    padding: 20px 16px; // スマホでは左右余白を少し詰める
+  }
+
+  @include mq("tb") {
+    width: 510px;
+  }
+
+  @include mq("pc") {
+    width: 510px;
+  }
+}
+
+.reservation-modal {
+  display: none; // 最初は非表示
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.7); // 背景を暗く
+  align-items: center;
+  justify-content: center;
+
+  // JSでこのクラスがついた時だけ表示する
+  &.is-open {
+    display: flex;
+  }
+}
+
+// ヘッダー（タイトルと×ボタン）
+.reservation-header {
+  text-align: center;
+  margin-bottom: 25px;
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    margin-bottom: 32px;
+  }
+
+  &__close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+  }
+}
+
+// ==========================================
+// 切り替えボタン（タブ）
+// ==========================================
+.reservation-tabs {
+  border-radius: 14px;
+  background: #ececf0;
+  padding: 4px;
+  margin-bottom: 32px;
+
+  & p {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__btn {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 25px;
+    line-height: 20px;
+    cursor: pointer;
+    color: color.$sub-color;
+    transition: all 0.3s ease;
+
+    &.is-active {
+      border-radius: 14px;
+      border: 0.528px solid rgba(0, 0, 0, 0);
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// ==========================================
+// 表示エリアの制御
+// ==========================================
+.reservation-view {
+  display: block;
+
+  &.is-hidden {
+    display: none;
+  }
+}
+
+// 営業時間・テキスト部分
+.reservation-info {
+  text-align: center;
+  font-size: 14px;
+  line-height: 28px;
+  margin-bottom: 16px;
+  color: color.$sub-color;
+
+  .u-color-gold {
+    color: color.$accent-color;
+    font-weight: bold;
+    font-weight: 400;
+  }
+}
+
+// カレンダー下の選択日表示
+.reservation-selected-display {
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+// ==========================================
+// 予約フォーム入力欄
+// ==========================================
+.form-control {
+  // すでにある設定にこれを確認
+  display: block;
+  width: 100%;
+}
+
+.form-item {
+  margin-bottom: 24px;
+
+  & br {
+    display: none;
+  }
+
+  &__label {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 14px;
+    margin-bottom: 8px;
+
+    .required {
+      color: #fb2c36;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 14px;
+      margin-left: 8px;
+    }
+  }
+
+  // カレンダー選択日の反映ボックス
+  &__date-box {
+    background: $color-bg-gray;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 28px;
+    color: #dc3232;
+    font-weight: bold;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: $color-bg-gray;
+    font-size: 1rem;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: color.$accent-color;
+      background: #fff;
+    }
+  }
+
+  &-privacy-texts {
+    padding: 16px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  &-privacy-text--title {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  &-privacy-text {
+    color: color.$sub-color;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+
+    & + & {
+      margin-top: 4px;
+    }
+  }
+}
+
+// 送信ボタン
+.form-submit {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+
+  & p {
+    display: flex;
+    gap: 16px;
+  }
+}
+
+.btn-submit-gold {
+  background: color.$accent-color;
+  border-radius: 8px;
+  transition: opacity 0.3s;
+  padding: 8px 16px;
+  border: none;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.wpcf7-spinner {
+  display: none !important;
+  opacity: 0 !important;
+  position: absolute !important;
+}
+
+.wpcf7-response-output {
+  background: color.$main-color;
+  color: color.$accent-color;
+  border: 3px solid color.$main-color !important;
+  border-radius: 8px;
+  padding: 3px 5px;
+}
+
+// ==========================================
+// Flatpickr（カレンダー）の見た目調整
+// ==========================================
+.flatpickr-calendar {
+  box-shadow: none !important;
+  border-radius: 8px;
+  border: 0.528px solid rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  max-width: 277.045px;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+  background: color.$accent-color !important;
+  border-color: none;
+  border-radius: 0;
+}
+
+.flatpickr-day.today {
+  border: none;
+  border-radius: 0;
+  background: rgba(26, 43, 60, 0.1) !important;
+}
