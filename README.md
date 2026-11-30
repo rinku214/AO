@@ -116,3 +116,7 @@ sass --watch sass/style.scss:css/style.css
 - このテーマは架空の店舗情報を含むデモ用コンテンツです。公開前に店舗情報や連絡先を実在の内容へ変更してください。
 - `functions.php`で読み込むGoogle Fonts、Flatpickr、Googleマップは外部サービスへの接続が必要です。
 - ローカル環境ではWordPressのテーマとして配置し、管理画面から有効化する必要があります。
+
+## ライセンス
+
+このリポジトリにはライセンス情報が明示されていません。公開・再配布する場合は、プロジェクトオーナー([text](https://github.com/rinku214))へライセンスを確認してください。
