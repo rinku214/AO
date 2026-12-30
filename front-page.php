@@ -16,7 +16,7 @@
 
 <div class="c-demo__banner">
     <div class="c-demo__banner--check">×</div>
-    <div class="c-demo__banner--text">このサイトは実在しないサイトです<br>実際に注文などは行えません</div>
+    <div class="c-demo__banner--text">このサイトは実在しないサイトです<br>実際に予約などは行えません</div>
 </div>
 <style>
     main {
