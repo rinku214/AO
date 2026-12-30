@@ -14,6 +14,66 @@
     </div>
 </div>
 
+<div class="c-demo__banner">
+    <div class="c-demo__banner--check">×</div>
+    <div class="c-demo__banner--text">このサイトは実在しないサイトです<br>実際に注文などは行えません</div>
+</div>
+<style>
+    main {
+        position: relative;
+    }
+
+    .c-demo__banner {
+        position: fixed;
+        bottom: 3%;
+        left: 0%;
+        z-index: 9999;
+        display: block;
+        background: #1a2b3c;
+        border: 0.5px solid #e0c097;
+        color: #e0c097;
+        font-size: 14px;
+        text-align: center;
+        padding: 5px 10px;
+        max-width: 100%;
+        width: fit-content;
+        border-radius: 0px 5px 5px 5px;
+    }
+
+    .c-demo__banner--check {
+        position: absolute;
+        top: -20px;
+        left: -0.5px;
+        background: #1a2b3c;
+        border: 0.5px solid #e0c097;
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        text-align: center;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .c-demo__banner--text {
+        -webkit-user-select: none;
+        user-select: none;
+
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.querySelector('.c-demo__banner');
+        const closeButton = document.querySelector('.c-demo__banner--check');
+
+        closeButton.addEventListener('click', function() {
+            banner.style.display = 'none';
+        });
+    });
+</script>
+
 <div class="introduction">
     <div class="introduction__inner inner">
         <div class="introduction__title fade-in fade-in-up">都会の喧騒を忘れる、特別な時間</div>
